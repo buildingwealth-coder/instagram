@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$INSTAGRAM — Get paid to post reels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b10;
+    --surface:#15151d;
+    --surface-2:#1d1d27;
+    --line:#26262f;
+    --text:#f5f5f7;
+    --muted:#8e8e99;
+    --money:#00d97a;
+    --ig-grad:linear-gradient(45deg,#feda75 0%,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5 100%);
+    --ig-grad-soft:linear-gradient(45deg,rgba(254,218,117,.14),rgba(214,41,118,.14),rgba(79,91,213,.14));
+    --display:'Unbounded',sans-serif;
+    --body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:2px solid #d62976;outline-offset:3px;border-radius:4px}
+
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,11,16,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:.02em;background:var(--ig-grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+  .nav-links{display:flex;gap:22px;font-size:14px}
+  .nav-links a{text-decoration:none;color:var(--muted);transition:color .15s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{background:var(--ig-grad);color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px}
+
+  /* ---------- hero ---------- */
+  header{padding:84px 0 64px;text-align:center;position:relative;overflow:hidden}
+  .hero-glow{position:absolute;inset:-40% -20% auto;height:560px;background:var(--ig-grad);opacity:.13;filter:blur(90px);pointer-events:none}
+  .ring-badge{width:104px;height:104px;margin:0 auto 26px;border-radius:50%;background:var(--ig-grad);padding:4px;animation:spinring 9s linear infinite}
+  .ring-badge .inner{width:100%;height:100%;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:44px}
+  @keyframes spinring{to{transform:rotate(360deg)}}
+  h1{font-family:var(--display);font-weight:900;font-size:clamp(38px,7.4vw,76px);line-height:1.04;letter-spacing:-.01em}
+  h1 .grad{background:var(--ig-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{margin:20px auto 0;max-width:560px;font-size:clamp(16px,2.4vw,19px);color:var(--muted)}
+  .hero-sub strong{color:var(--money);font-weight:700}
+  .hero-btns{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;padding:14px 28px;border-radius:999px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-grad{background:var(--ig-grad);color:#fff}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:var(--surface)}
+  .hero-stats{margin-top:46px;display:flex;justify-content:center;gap:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);max-width:640px;margin-left:auto;margin-right:auto}
+  .hero-stat{flex:1;padding:18px 8px}
+  .hero-stat + .hero-stat{border-left:1px solid var(--line)}
+  .hero-stat b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(17px,3vw,24px)}
+  .hero-stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .hero-stat b.green{color:var(--money)}
+
+  /* ---------- contest banner / countdown ---------- */
+  .contest{margin:8px 0 0;padding:56px 0}
+  .contest-card{border-radius:20px;padding:2px;background:var(--ig-grad)}
+  .contest-inner{border-radius:18px;background:var(--surface);padding:30px clamp(20px,4vw,40px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .contest-inner h2{font-family:var(--display);font-weight:700;font-size:clamp(19px,3vw,26px)}
+  .contest-inner p{color:var(--muted);font-size:15px;margin-top:6px;max-width:460px}
+  .countdown{display:flex;gap:10px}
+  .cd-cell{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;min-width:66px;padding:10px 8px;text-align:center}
+  .cd-cell b{display:block;font-family:var(--display);font-weight:700;font-size:24px;font-variant-numeric:tabular-nums}
+  .cd-cell span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+
+  /* ---------- section headings ---------- */
+  .sec{padding:64px 0}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .sec h2.title{font-family:var(--display);font-weight:900;font-size:clamp(26px,4.6vw,42px);line-height:1.1}
+
+  /* ---------- leaderboard ---------- */
+  .board-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:34px}
+  .board-note{font-size:14px;color:var(--muted);max-width:340px;text-align:right}
+  .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+  .podium-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 18px 22px;text-align:center;position:relative;transition:transform .18s}
+  .podium-card:hover{transform:translateY(-4px)}
+  .podium-card.first{background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--ig-grad) border-box;border:2px solid transparent}
+  .medal{position:absolute;top:14px;left:14px;font-size:20px}
+  .ring{width:76px;height:76px;margin:0 auto 12px;border-radius:50%;background:var(--ig-grad);padding:3px}
+  .podium-card.first .ring{width:92px;height:92px}
+  .ring .avatar{width:100%;height:100%;border-radius:50%;background:var(--surface-2);border:3px solid var(--surface);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:22px}
+  .p-handle{font-weight:700;font-size:16px;word-break:break-all}
+  .p-views{color:var(--muted);font-size:13px;margin-top:2px}
+  .p-prize{margin-top:14px;font-family:var(--display);font-weight:900;font-size:clamp(20px,3vw,30px);color:var(--money)}
+  .p-prize small{display:block;font-family:var(--body);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+  .board-list{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .row{display:grid;grid-template-columns:44px 52px 1fr auto auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+  .row:first-child{border-top:0}
+  .row:hover{background:var(--surface-2)}
+  .r-rank{font-family:var(--display);font-weight:700;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .r-ring{width:44px;height:44px;border-radius:50%;background:var(--line);padding:2px}
+  .r-ring .avatar{width:100%;height:100%;border-radius:50%;background:var(--surface-2);border:2px solid var(--surface);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .r-handle{font-weight:600;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .r-views{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+  .r-prize{font-weight:800;font-size:15px;color:var(--money);font-variant-numeric:tabular-nums;text-align:right;min-width:64px}
+  .board-foot{padding:14px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+  .podium-card.empty .ring{background:none;border:2px dashed var(--line);padding:1px}
+  .podium-card.empty .avatar{border:0;background:var(--surface-2);color:#54545e;font-size:26px}
+  .podium-card.empty .p-handle{color:#54545e}
+  .row.empty .r-ring{background:none;border:2px dashed var(--line);padding:0}
+  .row.empty .r-ring .avatar{border:0;color:#54545e}
+  .row.empty .r-handle{color:#54545e;font-weight:500}
+
+  /* ---------- prizes ---------- */
+  .prize-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:30px}
+  .prize-cell{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center}
+  .prize-cell .rk{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .prize-cell .amt{font-family:var(--display);font-weight:700;font-size:22px;margin-top:4px}
+  .prize-cell.big .amt{background:var(--ig-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:26px}
+
+  /* ---------- how it works ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 22px}
+  .step .ico{width:48px;height:48px;border-radius:14px;background:var(--ig-grad-soft);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+  .step h3{font-size:17px;font-weight:800;margin-bottom:8px}
+  .step p{font-size:14px;color:var(--muted)}
+  .step p b{color:var(--money)}
+
+  /* ---------- submit form ---------- */
+  .submit-card{margin-top:34px;border-radius:20px;padding:2px;background:var(--ig-grad);max-width:640px}
+  .submit-inner{border-radius:18px;background:var(--surface);padding:clamp(22px,4vw,34px)}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .field input{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-family:var(--body);font-size:15px;color:var(--text);transition:border-color .15s}
+  .field input::placeholder{color:#54545e}
+  .field input:focus{outline:none;border-color:#d62976}
+  .field input.invalid{border-color:#ff4d5e}
+  .field .hint{font-size:12px;color:#5d5d68;margin-top:6px}
+  .field .err{display:none;font-size:12px;color:#ff4d5e;margin-top:6px}
+  .field.show-err .err{display:block}
+  .submit-btn{width:100%;border:0;cursor:pointer;background:var(--ig-grad);color:#fff;font-family:var(--body);font-weight:700;font-size:16px;padding:15px;border-radius:999px;transition:transform .15s,opacity .15s}
+  .submit-btn:hover{transform:translateY(-2px)}
+  .submit-btn:disabled{opacity:.6;cursor:default;transform:none}
+  .form-msg{display:none;margin-top:16px;border-radius:12px;padding:14px 16px;font-size:14px;text-align:center}
+  .form-msg.ok{display:block;background:rgba(0,217,122,.1);border:1px solid rgba(0,217,122,.35);color:var(--money)}
+  .form-msg.bad{display:block;background:rgba(255,77,94,.08);border:1px solid rgba(255,77,94,.3);color:#ff8a94}
+  .submit-note{margin-top:14px;font-size:12px;color:#5d5d68;text-align:center}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:40px 0 56px;margin-top:40px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:start}
+  .foot-links{display:flex;gap:18px;font-size:14px}
+  .foot-links a{color:var(--muted);text-decoration:none}
+  .foot-links a:hover{color:var(--text)}
+  .disclaimer{margin-top:26px;font-size:12px;color:#5d5d68;max-width:760px;line-height:1.6}
+
+  @media (max-width:720px){
+    .nav-links{display:none}
+    .podium{grid-template-columns:1fr;gap:12px}
+    .podium-card.first{order:-1}
+    .row{grid-template-columns:34px 40px 1fr auto;padding:12px 14px}
+    .r-views{display:none}
+    .board-note{text-align:left}
+    .contest-inner{justify-content:center;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">$INSTAGRAM</a>
+    <div class="nav-links">
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#prizes">Prizes</a>
+      <a href="#how">How it works</a>
+      <a href="#submit">Submit</a>
+    </div>
+    <a class="nav-cta" href="#submit">Submit a reel</a>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="hero-glow"></div>
+  <div class="wrap">
+    <div class="ring-badge"><div class="inner">📸</div></div>
+    <h1>Post reels.<br><span class="grad">Get paid.</span></h1>
+    <p class="hero-sub">Creator fees from <b>$instagram</b> fund a <strong>$50 payout for every reel</strong> promoting the coin — plus a weekly contest with <strong>$6,100</strong> in prizes for the most-viewed videos.</p>
+    <div class="hero-btns">
+      <a class="btn btn-grad" href="#leaderboard">View the leaderboard</a>
+      <a class="btn btn-ghost" href="#how">How it works</a>
+    </div>
+    <div class="hero-stats" role="list">
+      <div class="hero-stat" role="listitem"><b class="green">$50</b><span>Per reel</span></div>
+      <div class="hero-stat" role="listitem"><b>$6,100</b><span>Contest pool</span></div>
+      <div class="hero-stat" role="listitem"><b>10</b><span>Prizes weekly</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="contest">
+  <div class="wrap">
+    <div class="contest-card">
+      <div class="contest-inner">
+        <div>
+          <h2>🏆 Week 1 contest is live</h2>
+          <p>Ten prizes, ranked by the views you pull. Everything here is on top of the $50 you already get for every reel.</p>
+        </div>
+        <div class="countdown" id="countdown" aria-label="Time left in contest">
+          <div class="cd-cell"><b id="cd-d">–</b><span>Days</span></div>
+          <div class="cd-cell"><b id="cd-h">–</b><span>Hrs</span></div>
+          <div class="cd-cell"><b id="cd-m">–</b><span>Min</span></div>
+          <div class="cd-cell"><b id="cd-s">–</b><span>Sec</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="leaderboard">
+  <div class="wrap">
+    <div class="board-head">
+      <div>
+        <div class="eyebrow">Live standings</div>
+        <h2 class="title">The leaderboard</h2>
+      </div>
+      <p class="board-note">Ranked by total views on reels tagged with $instagram. Updated daily during the contest.</p>
+    </div>
+
+    <div class="podium" id="podium"></div>
+    <div class="board-list" id="boardList"></div>
+  </div>
+</section>
+
+<section class="sec" id="prizes">
+  <div class="wrap">
+    <div class="eyebrow">Week 1 pool</div>
+    <h2 class="title">$6,100 in prizes</h2>
+    <div class="prize-grid" id="prizeGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="eyebrow">Three steps</div>
+    <h2 class="title">How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="ico">🎬</div>
+        <h3>1 · Post a reel</h3>
+        <p>Make a quality Instagram reel promoting $instagram. Tag the coin and disclose that it's a paid promotion.</p>
+      </div>
+      <div class="step">
+        <div class="ico">💸</div>
+        <h3>2 · Get paid per reel</h3>
+        <p>Creator fees fund a <b>$50 payout for every qualifying reel</b> — no view minimum, every video counts.</p>
+      </div>
+      <div class="step">
+        <div class="ico">📈</div>
+        <h3>3 · Climb the board</h3>
+        <p>Your views stack up on the leaderboard. Finish the week in the top 10 and take home up to <b>$3,000</b> extra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="submit">
+  <div class="wrap">
+    <div class="eyebrow">Enter the contest</div>
+    <h2 class="title">Submit your reel</h2>
+    <div class="submit-card">
+      <div class="submit-inner">
+        <div class="field" id="f-handle">
+          <label for="in-handle">Instagram username</label>
+          <input id="in-handle" type="text" placeholder="@yourhandle" autocomplete="off">
+          <div class="err">Enter your Instagram handle, like @yourhandle.</div>
+        </div>
+        <div class="field" id="f-url">
+          <label for="in-url">Reel URL</label>
+          <input id="in-url" type="url" placeholder="https://www.instagram.com/reel/..." autocomplete="off">
+          <div class="hint">Must be a public instagram.com link to your reel.</div>
+          <div class="err">That doesn't look like an Instagram reel link.</div>
+        </div>
+        <div class="field" id="f-wallet">
+          <label for="in-wallet">Wallet address</label>
+          <input id="in-wallet" type="text" placeholder="Your payout wallet" autocomplete="off">
+          <div class="hint">This is where your $50 per reel and any contest prize get sent — double-check it.</div>
+          <div class="err">That doesn't look like a valid wallet address.</div>
+        </div>
+        <button class="submit-btn" id="submitBtn" type="button">Submit reel</button>
+        <div class="form-msg" id="formMsg" role="status"></div>
+        <p class="submit-note">One entry per reel. Views are checked on the reel itself, so keep it public through the end of the week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="logo" href="#top">$INSTAGRAM</a>
+      <div class="foot-links">
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#prizes">Prizes</a>
+        <a href="#how">How it works</a>
+      </div>
+    </div>
+    <p class="disclaimer">$instagram is a community memecoin and is not affiliated with, endorsed by, or connected to Instagram or Meta Platforms, Inc. Cryptocurrency is highly volatile and you can lose everything you put in — nothing on this site is financial advice. Payouts are funded by creator fees and depend on their availability. Creators are paid promoters and must disclose their compensation in their content.</p>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   EDIT HERE — everything below is auto-generated from this data
+   ============================================================ */
+
+// When the current contest week ends (year, monthIndex 0-11, day, hour)
+const CONTEST_END = new Date(2026, 7, 12, 23, 59, 59);
+
+// Where submissions get sent. Easiest option: make a free Formspree
+// form (formspree.io) and paste its endpoint here, e.g.
+// "https://formspree.io/f/abcdwxyz". Entries land in your dashboard/email.
+// Leave empty ("") and the form will tell people submissions aren't open yet.
+const SUBMIT_ENDPOINT = "";
+
+// Prize ladder, rank 1 → 10
+const PRIZES = [3000, 1500, 750, 300, 200, 100, 100, 50, 50, 50];
+
+// Just edit handles + views. Order doesn't matter — the site
+// sorts by views and assigns prizes automatically. Empty slots
+// show as "open" until you add entries. Example entry:
+//   { handle: "@reelqueen", views: 240000 },
+const ENTRIES = [
+];
+
+/* ================= no need to edit below ================= */
+
+function fmtViews(n){
+  if(n >= 1e6) return (n/1e6).toFixed(1).replace(/\.0$/,"") + "M views";
+  if(n >= 1e3) return (n/1e3).toFixed(1).replace(/\.0$/,"") + "K views";
+  return n + " views";
+}
+function fmtMoney(n){ return "$" + n.toLocaleString("en-US"); }
+function initials(h){
+  const s = h.replace(/^@/,"");
+  return s.slice(0,2).toUpperCase();
+}
+function esc(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+const sorted = [...ENTRIES].sort((a,b) => b.views - a.views).slice(0, PRIZES.length);
+const slots = Array.from({length: PRIZES.length}, (_, i) => sorted[i] || null);
+const medals = ["🥇","🥈","🥉"];
+
+// Podium (top 3)
+document.getElementById("podium").innerHTML = slots.slice(0,3).map((e,i) => `
+  <div class="podium-card ${i===0 ? "first" : ""} ${e ? "" : "empty"}">
+    <span class="medal">${medals[i]}</span>
+    <div class="ring"><div class="avatar">${e ? esc(initials(e.handle)) : "?"}</div></div>
+    <div class="p-handle">${e ? esc(e.handle) : "Open spot"}</div>
+    <div class="p-views">${e ? fmtViews(e.views) : "Could be you"}</div>
+    <div class="p-prize">${fmtMoney(PRIZES[i])}<small>Rank ${i+1} prize</small></div>
+  </div>
+`).join("");
+
+// Rows (ranks 4–10)
+document.getElementById("boardList").innerHTML = slots.slice(3).map((e,i) => `
+  <div class="row ${e ? "" : "empty"}">
+    <div class="r-rank">${i+4}</div>
+    <div class="r-ring"><div class="avatar">${e ? esc(initials(e.handle)) : "?"}</div></div>
+    <div class="r-handle">${e ? esc(e.handle) : "Open — submit a reel to claim it"}</div>
+    <div class="r-views">${e ? fmtViews(e.views) : ""}</div>
+    <div class="r-prize">${fmtMoney(PRIZES[i+3])}</div>
+  </div>
+`).join("") + `<div class="board-foot">Post a reel and tag $instagram to enter — standings update daily.</div>`;
+
+// Prize grid
+document.getElementById("prizeGrid").innerHTML = PRIZES.map((p,i) => `
+  <div class="prize-cell ${i<3 ? "big" : ""}">
+    <div class="rk">${i<3 ? medals[i] + " " : ""}Rank ${i+1}</div>
+    <div class="amt">${fmtMoney(p)}</div>
+  </div>
+`).join("");
+
+// Countdown
+function tick(){
+  let ms = CONTEST_END - new Date();
+  if(ms < 0) ms = 0;
+  const d = Math.floor(ms/864e5),
+        h = Math.floor(ms/36e5) % 24,
+        m = Math.floor(ms/6e4) % 60,
+        s = Math.floor(ms/1e3) % 60;
+  document.getElementById("cd-d").textContent = d;
+  document.getElementById("cd-h").textContent = String(h).padStart(2,"0");
+  document.getElementById("cd-m").textContent = String(m).padStart(2,"0");
+  document.getElementById("cd-s").textContent = String(s).padStart(2,"0");
+}
+tick();
+setInterval(tick, 1000);
+
+// ---------- submission form ----------
+const $ = id => document.getElementById(id);
+const fields = {
+  handle: { wrap: $("f-handle"), input: $("in-handle"),
+    valid: v => /^@?[a-zA-Z0-9](?:[a-zA-Z0-9._]{0,29})$/.test(v.trim()) },
+  url: { wrap: $("f-url"), input: $("in-url"),
+    valid: v => {
+      try {
+        const u = new URL(v.trim());
+        return /(^|\.)instagram\.com$/.test(u.hostname) && /\/(reel|reels|p)\//.test(u.pathname);
+      } catch { return false; }
+    } },
+  wallet: { wrap: $("f-wallet"), input: $("in-wallet"),
+    // Accepts EVM (0x + 40 hex) or Solana (base58, 32-44 chars)
+    valid: v => /^0x[a-fA-F0-9]{40}$/.test(v.trim()) || /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v.trim()) },
+};
+
+for (const f of Object.values(fields)) {
+  f.input.addEventListener("input", () => {
+    f.wrap.classList.remove("show-err");
+    f.input.classList.remove("invalid");
+  });
+}
+
+function showMsg(kind, text){
+  const m = $("formMsg");
+  m.className = "form-msg " + kind;
+  m.textContent = text;
+}
+
+$("submitBtn").addEventListener("click", async () => {
+  let ok = true;
+  for (const f of Object.values(fields)) {
+    const good = f.valid(f.input.value) && f.input.value.trim() !== "";
+    f.wrap.classList.toggle("show-err", !good);
+    f.input.classList.toggle("invalid", !good);
+    if (!good) ok = false;
+  }
+  if (!ok) return;
+
+  if (!SUBMIT_ENDPOINT) {
+    showMsg("bad", "Submissions aren't open yet — check back soon or DM your entry for now.");
+    return;
+  }
+
+  const btn = $("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "Submitting…";
+  try {
+    const handle = fields.handle.input.value.trim();
+    const res = await fetch(SUBMIT_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        username: handle.startsWith("@") ? handle : "@" + handle,
+        reel_url: fields.url.input.value.trim(),
+        wallet: fields.wallet.input.value.trim(),
+        submitted_at: new Date().toISOString(),
+      }),
+    });
+    if (!res.ok) throw new Error("Bad response");
+    showMsg("ok", "Reel submitted ✅ You're in — views count through the end of the week.");
+    for (const f of Object.values(fields)) f.input.value = "";
+  } catch {
+    showMsg("bad", "Something went wrong sending your entry. Try again in a minute.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Submit reel";
+  }
+});
+</script>
+
+</body>
+</html>
